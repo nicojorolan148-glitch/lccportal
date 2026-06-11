@@ -1,0 +1,716 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0b0f1a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:1000;
+
+    background:rgba(10,15,30,.55);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border-bottom:1px solid rgba(167,139,250,.15);
+
+    box-shadow:
+    0 0 20px rgba(167,139,250,.12);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#a78bfa;
+
+    text-shadow:
+    0 0 10px #a78bfa,
+    0 0 20px #a78bfa,
+    0 0 40px #a78bfa;
+}
+
+nav{
+    display:flex;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+
+    padding:10px 20px;
+    border-radius:30px;
+
+    transition:.3s ease;
+}
+
+nav a:hover{
+    color:#a78bfa;
+
+    background:rgba(167,139,250,.08);
+
+    text-shadow:
+    0 0 10px #a78bfa,
+    0 0 20px #a78bfa;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0b0f1a,
+    #111827
+    );
+}
+
+/* GLOW BLOBS */
+
+.hero::before,
+.hero::after{
+    content:"";
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+}
+
+.hero::before{
+    top:-100px;
+    right:-50px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(167,139,250,.25),
+    transparent 70%
+    );
+
+    animation:float1 12s infinite alternate;
+}
+
+.hero::after{
+    bottom:-100px;
+    left:-100px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(96,165,250,.20),
+    transparent 70%
+    );
+
+    animation:float2 15s infinite alternate;
+}
+
+@keyframes float1{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-100px,80px);
+    }
+}
+
+@keyframes float2{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(120px,-80px);
+    }
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles{
+    position:absolute;
+    inset:0;
+}
+
+.particles span{
+    position:absolute;
+    bottom:-50px;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#60a5fa;
+
+    box-shadow:
+    0 0 15px #60a5fa;
+
+    animation:rise linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    animation-duration:10s;
+}
+
+.particles span:nth-child(2){
+    left:20%;
+    animation-duration:14s;
+}
+
+.particles span:nth-child(3){
+    left:35%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(4){
+    left:50%;
+    animation-duration:16s;
+}
+
+.particles span:nth-child(5){
+    left:65%;
+    animation-duration:11s;
+}
+
+.particles span:nth-child(6){
+    left:80%;
+    animation-duration:13s;
+}
+
+.particles span:nth-child(7){
+    left:90%;
+    animation-duration:15s;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.hero-content{
+    width:100%;
+    max-width:800px;
+    margin-left:8%;
+    position:relative;
+    z-index:2;
+
+    animation:floatText 5s ease-in-out infinite;
+}
+
+@keyframes floatText{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.hero h1{
+    font-size:78px;
+    font-weight:300;
+    line-height:1.1;
+    margin-bottom:20px;
+
+    color:#ffffff;
+
+    text-shadow:
+    0 0 20px rgba(167,139,250,.4),
+    0 0 40px rgba(96,165,250,.3);
+
+    animation:titleGlow 3s infinite alternate;
+}
+
+.hero h1 strong{
+    color:#a78bfa;
+
+    text-shadow:
+    0 0 20px #a78bfa,
+    0 0 40px #a78bfa,
+    0 0 80px #60a5fa;
+}
+
+@keyframes titleGlow{
+    from{
+        text-shadow:
+        0 0 15px rgba(167,139,250,.3);
+    }
+
+    to{
+        text-shadow:
+        0 0 30px rgba(167,139,250,.6),
+        0 0 60px rgba(96,165,250,.4);
+    }
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:20px;
+
+    color:#d1d5db;
+
+    text-shadow:
+    0 0 10px rgba(96,165,250,.15);
+}
+
+.quote{
+    font-style:italic;
+    color:#a78bfa;
+
+    text-shadow:
+    0 0 15px rgba(167,139,250,.5);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+
+    padding:16px 38px;
+    border-radius:50px;
+
+    text-decoration:none;
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #a78bfa,
+    #60a5fa
+    );
+
+    box-shadow:
+    0 0 20px rgba(167,139,250,.4),
+    0 0 40px rgba(96,165,250,.3);
+
+    transition:.3s ease;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:
+    0 0 40px rgba(167,139,250,.6),
+    0 0 80px rgba(96,165,250,.4),
+    0 0 120px rgba(167,139,250,.2);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:120px 10%;
+    position:relative;
+}
+
+#about{
+    background:#111827;
+}
+
+#services{
+    background:#0b0f1a;
+}
+
+#contact{
+    background:#111827;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h2{
+    font-size:42px;
+    margin-bottom:20px;
+
+    color:#a78bfa;
+
+    text-shadow:
+    0 0 15px #a78bfa,
+    0 0 30px rgba(96,165,250,.4);
+}
+
+.section-text{
+    max-width:800px;
+
+    font-size:18px;
+    line-height:1.8;
+
+    color:#d1d5db;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+    margin-top:40px;
+}
+
+.card{
+    padding:30px;
+    border-radius:20px;
+
+    background:rgba(167,139,250,.05);
+
+    border:1px solid rgba(167,139,250,.12);
+
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    transition:.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 25px rgba(167,139,250,.25),
+    0 0 50px rgba(96,165,250,.15);
+}
+
+.card h3{
+    color:#a78bfa;
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 10px rgba(167,139,250,.4);
+}
+
+.card p{
+    color:#d1d5db;
+    line-height:1.7;
+}
+
+/* =========================
+   CHAT BUTTON
+========================= */
+
+.chat-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+
+    width:65px;
+    height:65px;
+
+    border:none;
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#a78bfa,#60a5fa);
+    color:white;
+
+    font-size:26px;
+    cursor:pointer;
+
+    z-index:1001;
+
+    box-shadow:
+    0 0 20px rgba(167,139,250,.4),
+    0 0 40px rgba(96,165,250,.3);
+
+    animation:pulseGlow 2.5s infinite;
+}
+
+.chat-btn:hover{
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 40px rgba(167,139,250,.6),
+    0 0 80px rgba(96,165,250,.4);
+}
+
+@keyframes pulseGlow{
+    0%{
+        box-shadow:
+        0 0 15px rgba(167,139,250,.3);
+    }
+    50%{
+        box-shadow:
+        0 0 30px rgba(167,139,250,.6),
+        0 0 60px rgba(96,165,250,.4);
+    }
+    100%{
+        box-shadow:
+        0 0 15px rgba(167,139,250,.3);
+    }
+}
+
+/* =========================
+   CHAT WINDOW
+========================= */
+
+.chat-window{
+    position:fixed;
+    right:25px;
+    bottom:100px;
+
+    width:350px;
+    height:500px;
+
+    display:none;
+    flex-direction:column;
+
+    border-radius:25px;
+    overflow:hidden;
+
+    background:#0b0f1a;
+
+    border:1px solid rgba(167,139,250,.2);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.6),
+    0 0 30px rgba(96,165,250,.2);
+}
+
+/* HEADER */
+
+.chat-header{
+    background:linear-gradient(135deg,#a78bfa,#60a5fa);
+    padding:18px;
+    text-align:center;
+
+    font-weight:bold;
+    color:white;
+
+    text-shadow:0 0 10px rgba(255,255,255,.3);
+}
+
+/* MESSAGES */
+
+.chat-messages{
+    flex:1;
+    padding:15px;
+
+    overflow-y:auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.bot,
+.user{
+    padding:12px 15px;
+    border-radius:15px;
+
+    max-width:85%;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.bot{
+    background:rgba(167,139,250,.08);
+    color:#d1d5db;
+
+    align-self:flex-start;
+
+    border-bottom-left-radius:4px;
+}
+
+.user{
+    background:linear-gradient(135deg,#a78bfa,#60a5fa);
+    color:white;
+
+    align-self:flex-end;
+
+    border-bottom-right-radius:4px;
+}
+
+/* INPUT */
+
+.chat-input{
+    display:flex;
+    padding:12px;
+
+    background:#111827;
+    border-top:1px solid rgba(167,139,250,.15);
+}
+
+.chat-input input{
+    flex:1;
+    border:none;
+    outline:none;
+
+    padding:14px;
+
+    border-radius:30px 0 0 30px;
+
+    background:#0b0f1a;
+    color:white;
+}
+
+.chat-input input::placeholder{
+    color:#6b7280;
+}
+
+.chat-input button{
+    border:none;
+    padding:0 22px;
+
+    background:linear-gradient(135deg,#a78bfa,#60a5fa);
+    color:white;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    border-radius:0 30px 30px 0;
+
+    transition:.3s;
+}
+
+.chat-input button:hover{
+    box-shadow:
+    0 0 20px rgba(167,139,250,.5);
+}
+
+/* =========================
+   GLOBAL GLOW EFFECTS
+========================= */
+
+.logo,
+.hero h1,
+.hero h1 strong,
+h2,
+.btn,
+.chat-btn{
+    filter:drop-shadow(0 0 10px rgba(167,139,250,.25));
+    transition:.3s ease;
+}
+
+/* =========================
+   SCROLL ANIMATION (SMOOTH FADE)
+========================= */
+
+section{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    header{
+        padding:15px 20px;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero-content{
+        margin:0 25px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    h2{
+        font-size:32px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .chat-window{
+        width:calc(100% - 40px);
+        right:20px;
+        bottom:100px;
+    }
+
+    .chat-btn{
+        right:20px;
+        bottom:20px;
+    }
+}

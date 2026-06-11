@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCC Bais Wellness Portal</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+
+    <div class="logo">
+        ✦ LCC Bais Wellness
+    </div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <!-- PARTICLES -->
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="hero-content">
+
+        <h1>
+            Student <strong>Wellness</strong><br>
+            Portal
+        </h1>
+
+        <p>
+            A safe and supportive digital platform for
+            LCC Bais students. Access mental health
+            resources, wellness services, guidance
+            support, and student assistance anytime.
+        </p>
+
+        <p class="quote">
+            "Your wellbeing matters just as much as your success."
+        </p>
+
+        <a href="#services" class="btn">
+            Explore Services →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2>About The Portal</h2>
+
+    <p class="section-text">
+        The LCC Bais Wellness Portal is designed to
+        support students through wellness education,
+        mental health awareness, counseling services,
+        and academic guidance. Our goal is to create
+        a healthy and supportive environment where
+        every student can thrive.
+    </p>
+
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🧠 Mental Wellness</h3>
+            <p>
+                Learn healthy coping strategies,
+                self-care practices, and wellness habits.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💬 Counseling Support</h3>
+            <p>
+                Connect with guidance counselors and
+                receive professional student support.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Student Resources</h3>
+            <p>
+                Access wellness materials, articles,
+                study support, and helpful information.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Appointments</h3>
+            <p>
+                Schedule wellness consultations and
+                counseling sessions conveniently online.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p class="section-text">
+        For additional support, please visit the
+        Guidance Office or Student Affairs Office
+        during office hours.
+    </p>
+
+</section>
+
+<!-- CHAT BUTTON -->
+<button class="chat-btn" onclick="toggleChat()">
+    💬
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+        LCC Wellness Assistant
+    </div>
+
+    <div class="chat-messages" id="messages">
+
+        <div class="bot">
+            Hello! Welcome to the LCC Wellness Portal.
+            How can I help you today?
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="input"
+            placeholder="Type your message..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function toggleChat(){
+
+    const chat =
+    document.getElementById("chatWindow");
+
+    chat.style.display =
+    chat.style.display === "flex"
+    ? "none"
+    : "flex";
+}
+
+function sendMessage(){
+
+    const input =
+    document.getElementById("input");
+
+    const message =
+    input.value.trim();
+
+    if(!message) return;
+
+    const box =
+    document.getElementById("messages");
+
+    box.innerHTML +=
+    `<div class="user">${message}</div>`;
+
+    let reply =
+    "Please contact the Guidance Office for additional assistance.";
+
+    const text =
+    message.toLowerCase();
+
+    if(text.includes("what is the purpose of this portal")){
+        reply =
+        "This portal is designed to support your overall well-being as a student. Here, you’ll find resources for mental health, physical wellness, stress management, and personal growth. It’s a safe space to access guidance, track your wellness journey, and connect with tools that help you thrive academically and personally.";
+    }
+
+    if(text.includes("what are the benefits of using this portal")){
+        reply =
+        "By using this portal, you gain easy access to wellness resources tailored for students. It helps you manage stress, track your health goals, and connect with support services when you need them. You’ll find tools for mental health, physical fitness, and personal growth—all in one place—so you can focus on thriving both academically and personally.";
+    }
+
+    if(text.includes("what is about this portal for students of lcc bais")){
+        reply =
+        "The LCC Bais Wellness Portal is designed to support students through wellness education, mental health awareness, counseling services, and academic guidance. Our goal is to create a healthy and supportive environment where every student can thrive.";
+    }
+
+    if(text.includes("hello")){
+        reply =
+        "Hello! I'm happy to assist you today.";
+    }
+    setTimeout(() => {
+
+        box.innerHTML +=
+        `<div class="bot">${reply}</div>`;
+
+        box.scrollTop =
+        box.scrollHeight;
+
+    },500);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
